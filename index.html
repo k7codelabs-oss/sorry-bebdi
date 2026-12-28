@@ -8,9 +8,12 @@
 <meta name="theme-color" content="#ffc4e0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23e8327f' d='M16 28C4 20 2 14 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 4-2 10-14 18z'/></svg>">
 <link rel="preload" href="baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="baloo2-mr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="photos/saree-gaze.webp" as="image" fetchpriority="high">
+<script>document.documentElement.classList.add('sealed')</script>
 <style>
 @font-face{font-family:Baloo;src:url(baloo2.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:Baloo;src:url(baloo2-mr.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 :root{color-scheme:light;--pink:#ffc4e0;--blush:#ffe6f2;--lilac:#e2d0ff;--violet:#7a3cc9;--hot:#d81f70;--ink:#46124a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -23,8 +26,53 @@ h3{font-size:27px;line-height:1.1;font-weight:700}
 img{display:block;width:100%;height:auto}
 section{position:relative;padding:60px max(20px,env(safe-area-inset-right)) 84px max(20px,env(safe-area-inset-left))}
 .in{max-width:560px;margin:auto}
-/* scalloped edge between colour bands */
-section:not(:last-of-type)::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:-15px;height:16px;background:radial-gradient(circle at 16px 0,var(--c) 15.5px,#0000 16px) 0 0/32px 16px repeat-x}
+/* Paithani saree border between colour bands */
+:root{--paithani:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='30'><path fill='%23a3145f' d='M0 0h36v30H0z'/><path fill='%23ffc53d' d='M0 0h36v3H0zM0 27h36v3H0zM3 24L18 7l15 17z'/><path fill='%237a3cc9' d='M11 24l7-8 7 8z'/><circle fill='%23ffc53d' cx='0' cy='10' r='3'/><circle fill='%23ffc53d' cx='36' cy='10' r='3'/></svg>")}
+section:not(:last-of-type)::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:-15px;height:30px;background:var(--paithani) 50% 0/36px 30px repeat-x}
+[lang=mr]{line-height:1.28}
+h2 [lang=mr],h3 [lang=mr]{display:block}
+
+/* sealed letter */
+#env{display:none}
+.sealed body{overflow:hidden}
+.sealed #env{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:50px 20px;background:var(--pink);text-align:center;transition:opacity .5s .95s}
+#env::before,#env::after{content:"";position:absolute;left:0;right:0;height:30px;background:var(--paithani) 50% 0/36px 30px repeat-x}
+#env::before{top:0;transform:scaleY(-1)}#env::after{bottom:0}
+#env p{font-size:25px;font-weight:700}
+#letter{position:relative;width:min(80vw,320px);aspect-ratio:3/2;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent}
+#letter>*{position:absolute;display:block}
+.back{inset:0;border-radius:14px;background:#5f2ba6}
+.paper{left:6%;right:6%;top:6%;height:82%;border-radius:10px;background:#fff;color:var(--hot);font-weight:800;font-size:30px;padding-top:16px;transition:transform .6s .4s}
+.front{inset:0;border-radius:14px;background:#9a63e0;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.name{left:0;right:0;bottom:9%;color:#fff;font-weight:800;font-size:38px}
+.flap{left:0;right:0;top:0;height:60%;background:#7a3cc9;border-radius:14px 14px 0 0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .45s}
+.seal{width:62px;left:50%;top:44%;margin-left:-31px;fill:var(--hot);transition:opacity .2s;animation:beat 1.6s ease-in-out infinite}
+#env.open{opacity:0;pointer-events:none}
+#env.open .flap{transform:rotateX(180deg);z-index:-1}
+#env.open .paper{transform:translateY(-46%)}
+#env.open .seal{opacity:0}
+
+/* ukhana */
+.ukh{--c:var(--violet);background:#a3145f;color:#fff;text-align:center}
+.ukh h2{font-size:25px;color:#ffd36b}
+.ukh p{font-size:clamp(25px,7.4vw,36px);font-weight:700;line-height:1.42;margin-top:14px;text-wrap:balance}
+.ukh p+p{font-size:18px;font-weight:500;line-height:1.5;margin:18px auto 0;max-width:22em}
+
+/* dahi handi */
+.handi{margin-top:36px;text-align:center}
+#pot{display:block;margin:6px auto 0;width:min(74vw,290px);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:24px}
+#pot svg{display:block;width:100%;overflow:visible}
+.half{transition:transform .6s cubic-bezier(.5,0,.9,.6),opacity .6s .25s}
+.crack{fill:none;stroke:#46124a;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;visibility:hidden}
+.k1 .c1,.k2 .c1,.k2 .c2,.k3 .crack{visibility:visible}
+.k4 .l{transform:translate(-40px,70px) rotate(-24deg);opacity:0}
+.k4 .r{transform:translate(40px,70px) rotate(24deg);opacity:0}
+.us{opacity:0;transform:scale(.3);transform-origin:130px 170px;transition:.5s .35s}
+.k4 .crack{visibility:hidden}
+.k4 .us{opacity:1;transform:none}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+#potsay{text-wrap:balance;font-size:23px;font-weight:700;line-height:1.3;min-height:2.6em;margin-top:10px}
 
 .hero{--c:var(--pink);background:var(--pink);text-align:center;padding-top:max(26px,env(safe-area-inset-top));padding-bottom:36px}
 .hero p{font-size:20px;line-height:1.35;max-width:19em;margin:8px auto 18px}
@@ -97,45 +145,55 @@ textarea::placeholder{color:#80607f}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="h" viewBox="0 0 32 30"><path d="M16 29C4 21 1 15 1 10a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 5-3 11-15 19z"/></symbol></svg>
 
+<div id="env">
+  <p lang="mr">तुझ्यासाठी एक पत्र आहे</p>
+  <button id="letter" type="button" aria-label="वैष्णवी, open your letter">
+    <span class="back"></span><span class="paper" lang="mr">माफ कर ना</span><span class="front"></span>
+    <span class="name" lang="mr">वैष्णवी</span><span class="flap"></span>
+    <svg class="seal" viewBox="0 0 32 30" aria-hidden="true"><use href="#h"/></svg>
+  </button>
+  <p><span lang="mr">उघड ना, please</span></p>
+</div>
+
 <main>
 <section class="hero">
   <h1>Sorry, Bebdi</h1>
-  <p>I hurt you, and I made something small so I can say this properly.</p>
+  <p><span lang="mr">माझं चुकलं, वैष्णवी.</span> I hurt you, and I made this so I can say it properly.</p>
   <div class="arch">
     <img src="photos/saree-gaze.webp" width="800" height="1067" fetchpriority="high" alt="The two of us holding hands and smiling at each other">
     <svg class="heart a" viewBox="0 0 32 30" aria-hidden="true"><use href="#h"/></svg>
     <svg class="heart b" viewBox="0 0 32 30" aria-hidden="true"><use href="#h"/></svg>
   </div>
-  <a class="btn" href="#story">Please read it, Chidokli</a>
+  <a class="btn" href="#story"><span lang="mr">एकदा वाच ना, चिडोकली</span></a>
 </section>
 
 <section class="story" id="story"><div class="in">
-  <h2>Our story, the way I see it</h2>
+  <h2><span lang="mr">आपली गोष्ट</span></h2>
 
   <div class="scene">
     <div class="pics"><img loading="lazy" src="photos/stairs.webp" width="800" height="1067" alt="You laughing as you walk towards me"><img loading="lazy" src="photos/wave.webp" width="800" height="1067" alt="You smiling with your hand up"></div>
-    <h3>You, laughing</h3>
+    <h3><span lang="mr">तुझं हसू</span></h3>
     <p>You walk towards me trying to hide your laugh. The photo is blurry and I still love it.</p>
   </div>
   <div class="scene">
     <div class="pics"><img loading="lazy" src="photos/shy.webp" width="800" height="1067" alt="You hiding your face beside me"><img loading="lazy" src="photos/cheek.webp" width="800" height="1067" alt="Our faces close together"></div>
-    <h3>You, shy</h3>
+    <h3><span lang="mr">तुझं लाजणं</span></h3>
     <p>One second you hide from the camera. The next second you are right here, cheek to cheek with me.</p>
   </div>
   <div class="scene">
     <div class="pics"><img loading="lazy" src="photos/bite.webp" width="800" height="1067" alt="You giving me an annoyed look"><img loading="lazy" src="photos/lookaway.webp" width="800" height="1067" alt="You looking away from me"></div>
-    <h3>You, my Chidokli</h3>
+    <h3><span lang="mr">माझी चिडोकली</span></h3>
     <p>I know this face. It is cute when we are joking. But too many times I was the real reason for it.</p>
   </div>
   <div class="scene">
     <div class="pics"><img loading="lazy" src="photos/bus.webp" width="800" height="1067" alt="You asleep on a journey"><img loading="lazy" src="photos/sleepy.webp" width="800" height="1067" alt="You resting on my arm"></div>
-    <h3>You, trusting me</h3>
+    <h3><span lang="mr">तुझा विश्वास</span></h3>
     <p>You could close your eyes next to me and feel safe. I should have protected that feeling. I want to earn it back.</p>
   </div>
   <div class="scene">
     <div class="pics one"><img loading="lazy" src="photos/saree.webp" width="800" height="1067" alt="The two of us dressed up, you in a saree"></div>
-    <h3>Us</h3>
-    <p>This is the picture I want for my whole life. You next to me, and nobody else.</p>
+    <h3><span lang="mr">आपण दोघं</span></h3>
+    <p>This is the picture I want for my whole life. You next to me, and nobody else. <span lang="mr">फक्त तू, वैष्णवी.</span></p>
   </div>
 </div></section>
 
@@ -154,8 +212,14 @@ textarea::placeholder{color:#80607f}
   </div>
 </section>
 
+<section class="ukh"><div class="in">
+  <h2 lang="mr">तुझ्यासाठी एक उखाणा</h2>
+  <p lang="mr">चंद्राला शोभते चांदणी, समुद्राला शोभते लाट,<br>वैष्णवीशिवाय अपूर्ण आहे माझ्या आयुष्याची वाट.</p>
+  <p>The moon has its moonlight, the sea has its waves. Without Vaishnavi, my road in life is incomplete.</p>
+</div></section>
+
 <section class="wrong"><div class="in">
-  <h2>What I did wrong</h2>
+  <h2><span lang="mr">माझं चुकलं</span></h2>
   <ul>
     <li><b>I fought with you. A lot.</b>I tried to win when I should have listened.</li>
     <li><b>I said bad things to you.</b>You did not deserve those words. Being angry is not an excuse.</li>
@@ -163,15 +227,45 @@ textarea::placeholder{color:#80607f}
     <li><b>I did things that hurt you.</b>Those were my actions. The blame is mine, not yours.</li>
   </ul>
   <p class="end">I am sorry, Bebdi. For all of it.</p>
+  <div class="handi">
+    <h3>My ego is inside this <span lang="mr" style="display:inline">मटकी</span>. Break it.</h3>
+    <button id="pot" type="button" aria-label="Tap to break the matki" aria-describedby="potsay">
+      <svg viewBox="0 0 260 270" aria-hidden="true">
+        <defs>
+          <g id="mk">
+            <path fill="#c8552b" d="M92 92h76l-8 22c44 14 66 42 66 76 0 42-44 68-96 68s-96-26-96-68c0-34 22-62 66-76z"/>
+            <path fill="#a63f1e" d="M168 92l-8 22c44 14 66 42 66 76 0 42-44 68-96 68 60-16 80-80 34-134l-14-32z"/>
+            <rect x="82" y="80" width="96" height="18" rx="9" fill="#e27a45"/>
+            <path fill="none" stroke="#fff" stroke-width="5" d="M39 168q91 34 182 0"/>
+            <path fill="none" stroke="#ffc53d" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 17" d="M36 188q94 36 188 0"/>
+            <path fill="#ffe6f2" d="M130 250c-14-9-17-15-17-20a9 9 0 0 1 17-5 9 9 0 0 1 17 5c0 5-3 11-17 20z"/>
+          </g>
+          <clipPath id="cl"><path d="M0 60h134l-12 40 18 34-20 34 16 36-14 66H0z"/></clipPath>
+          <clipPath id="cr"><path d="M260 60H134l-12 40 18 34-20 34 16 36-14 66h138z"/></clipPath>
+        </defs>
+        <path fill="none" stroke="#8a5a2b" stroke-width="5" d="M130 26L90 84M130 26l40 58"/>
+        <path fill="none" stroke="#3f9a4d" stroke-width="4" d="M-20 8q150 36 300 0"/>
+        <g fill="#ff9f1c"><circle cx="10" cy="15" r="9"/><circle cx="70" cy="24" r="9"/><circle cx="130" cy="27" r="11"/><circle cx="190" cy="24" r="9"/><circle cx="250" cy="15" r="9"/></g>
+        <g fill="#d81f70"><circle cx="40" cy="20" r="7"/><circle cx="100" cy="26" r="7"/><circle cx="160" cy="26" r="7"/><circle cx="220" cy="20" r="7"/></g>
+        <use class="us" href="#h" x="70" y="112" width="120" height="112" fill="#d81f70"/>
+        <g class="half l"><use href="#mk" clip-path="url(#cl)"/></g>
+        <g class="half r"><use href="#mk" clip-path="url(#cr)"/></g>
+        <path class="crack c1 half" d="M124 100l16 34-20 34"/>
+        <path class="crack c2 half" d="M120 168l16 36-12 40M140 134l32 14 14 26"/>
+        <path class="crack c3 half" d="M120 168l-34 8-16 30M136 204l34 6"/>
+      </svg>
+    </button>
+    <p id="potsay" role="status">Tap the matki</p>
+  </div>
 </div></section>
 
 <section class="vow"><div class="in">
-  <h2>What I promise you</h2>
+  <h2><span lang="mr">माझं वचन</span></h2>
   <ul>
     <li><svg aria-hidden="true"><use href="#h"/></svg><span>I will be honest with you in every situation of my life, even when the truth is hard for me to say.</span></li>
     <li><svg aria-hidden="true"><use href="#h"/></svg><span>When we disagree, I will listen first. No more bad words.</span></li>
     <li><svg aria-hidden="true"><use href="#h"/></svg><span>Your dreams are my dreams. I will work to fulfil all of them with you.</span></li>
-    <li><svg aria-hidden="true"><use href="#h"/></svg><span>Only you. I want to be with you, and stay with you.</span></li>
+    <li><svg aria-hidden="true"><use href="#h"/></svg><span>Only you. I want to be with you, and stay with you. <span lang="mr">कायम.</span></span></li>
   </ul>
 </div></section>
 
@@ -194,32 +288,32 @@ textarea::placeholder{color:#80607f}
   </svg>
 
   <div id="askbox">
-    <h2>One last chance?</h2>
-    <p>I don't want us to end. Let me make this work, with you.</p>
+    <h2><span lang="mr">एक शेवटची संधी देशील?</span></h2>
+    <p>One last chance, Vaishnavi. I don't want us to end. Let me make this work, with you.</p>
     <form id="form">
       <fieldset>
-        <label class="q" for="mad">How angry is my Chidokli?</label>
+        <label class="q" for="mad"><span lang="mr">किती राग आलाय, चिडोकली?</span></label>
         <input id="mad" type="range" min="0" max="4" value="3">
-        <output id="madout" for="mad">Very angry</output>
+        <output id="madout" for="mad" lang="mr"></output>
       </fieldset>
       <fieldset>
-        <legend>What should I do first?</legend>
+        <legend><span lang="mr">आधी काय करू?</span> What should I do first?</legend>
         <div class="chips" id="chips"></div>
       </fieldset>
-      <label class="q" for="say">Tell me anything, even if you are still hurt</label>
+      <label class="q" for="say"><span lang="mr">मनातलं सांग.</span> Even if you are still hurt.</label>
       <textarea id="say" maxlength="600" placeholder="I will read every word"></textarea>
-      <p class="final">Will you forgive me, Bebdi?</p>
+      <p class="final"><span lang="mr">मला माफ करशील, बेबडी?</span></p>
       <div class="play" id="play">
-        <button class="btn" id="yes" type="submit">Yes, one last chance</button>
-        <button class="btn" id="no" type="button">I will not forgive</button>
+        <button class="btn" id="yes" type="submit" lang="mr">हो, दिली संधी</button>
+        <button class="btn" id="no" type="button" lang="mr">नाही, माफ नाही करणार</button>
       </div>
     </form>
   </div>
 
   <div id="done" hidden tabindex="-1">
-    <h2>Thank you, Bebdi</h2>
+    <h2><span lang="mr">थँक यू, वैष्णवी</span></h2>
     <img src="photos/retro.webp" loading="lazy" width="800" height="1067" alt="Us smiling, in an old photo style">
-    <p>I will not waste this chance. Now send me your answer, so I can start.</p>
+    <p><span lang="mr">माझं तुझ्यावर खूप प्रेम आहे.</span> I will not waste this chance. Now send me your answer, so I can start.</p>
     <a class="btn" id="send" target="_blank" rel="noopener">Send my answer on WhatsApp</a>
   </div>
 </div></section>
@@ -232,9 +326,27 @@ textarea::placeholder{color:#80607f}
 const MY_WHATSAPP = "";
 
 const $ = id => document.getElementById(id);
-const moods = ["Not angry", "A little angry", "Angry", "Very angry", "Full Chidokli mode"];
-const todo = ["Give me a tight hug", "Take me out to eat", "Say sorry face to face", "Listen to me properly", "Give me some time"];
-const pleas = ["Are you sure, Bebdi?", "Please, think once more", "Chidokli, please", "This button is shy", "I will keep saying sorry", "Still not catching me", "Look at the other button"];
+const moods = ["राग गेला", "थोडासा राग", "राग आलाय", "खूप राग आलाय", "Full चिडोकली mode"];
+const todo = ["एक घट्ट मिठी", "चहा आणि गप्पा", "वडापाव treat", "समोर येऊन sorry", "माझं नीट ऐक", "थोडा वेळ दे"];
+const pleas = ["अगं, ऐक ना!", "प्लीज ना, वैष्णवी", "एवढा राग?", "परत विचार कर ना", "बेबडी, राग सोड ना", "नाही सापडणार!", "हो म्हण ना"];
+
+$("letter").addEventListener("click", () => {
+  if ($("env").classList.contains("open")) return;
+  scrollTo(0, 0);
+  $("env").classList.add("open");
+  setTimeout(() => document.documentElement.classList.remove("sealed"), 1500);
+});
+
+const cracks = ["माझा राग. Cracked.", "माझा हट्ट. Cracked.", "माझे वाईट शब्द. One more tap!", "फुटला माझा ego! आता फक्त आपण दोघं."];
+let hits = 0;
+$("pot").addEventListener("click", () => {
+  if (hits > 3) return;
+  $("potsay").textContent = cracks[hits++];
+  const art = $("pot").firstElementChild;
+  art.setAttribute("class", "k" + hits + (hits < 4 ? " shake" : ""));
+  setTimeout(() => art.classList.remove("shake"), 320);
+  if (hits === 4) { $("pot").setAttribute("aria-label", "The matki is broken"); hearts(); }
+});
 
 $("chips").innerHTML = todo.map((t, i) => `<label><input type="checkbox" id="t${i}" value="${t}"><span>${t}</span></label>`).join("");
 const mood = () => { $("madout").textContent = moods[$("mad").value]; };
@@ -286,8 +398,8 @@ function hearts() {
 $("form").addEventListener("submit", e => {
   e.preventDefault();
   const picks = [...document.querySelectorAll("#chips input:checked")].map(c => c.value), say = $("say").value.trim();
-  const msg = ["Yes, I give you one last chance.", `How angry I am: ${moods[$("mad").value]}`,
-    picks.length && `Do this first: ${picks.join(", ")}`, say && `My message: ${say}`].filter(Boolean).join("\n");
+  const msg = ["हो, दिली एक शेवटची संधी.", `राग: ${moods[$("mad").value]}`,
+    picks.length && `आधी हे कर: ${picks.join(", ")}`, say && `मनातलं: ${say}`].filter(Boolean).join("\n");
   $("send").href = `https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(msg)}`;
   $("bear").classList.replace("cry", "joy") || $("bear").classList.add("joy");
   $("askbox").hidden = true;
